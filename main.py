@@ -12,6 +12,7 @@ GUEST_BOOK = "Receipt Kestrel, which sells: Photo of a paper receipt turned into
 
 
 def main():
+    # Gate check: keep the entry inside the 1-1000 character limit before writing.
     assert 1 <= len(GUEST_BOOK) <= 1000, (
         f"guest book must be 1-1000 characters, got {len(GUEST_BOOK)}"
     )
