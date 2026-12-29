@@ -16,10 +16,11 @@ def main():
     assert 1 <= len(GUEST_BOOK) <= 1000, (
         f"guest book must be 1-1000 characters, got {len(GUEST_BOOK)}"
     )
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(GUEST_BOOK)
+    # Write exactly the guest-book text, with no added trailing newline.
+    output_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as entry_file:
+        entry_file.write(GUEST_BOOK)
 
 
 if __name__ == "__main__":
